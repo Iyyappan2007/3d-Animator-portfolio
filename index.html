@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Your Name | 3D Artist & Animator</title>
+    <title>IYYAPPAN | 3D Artist & Animator</title>
 
     <style>
         /* =========================
@@ -269,6 +269,36 @@
             .projects {
                 grid-template-columns: repeat(4, 1fr);
             }
+        }
+
+        .projects-modeling {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media(min-width: 901px) {
+            .projects-modeling {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .projects-modeling .project-wide {
+                grid-column: span 3;
+            }
+
+            .projects-modeling .project-standard {
+                grid-column: span 2;
+            }
+        }
+
+        .animation-grid {
+            margin-top: 40px;
+        }
+
+        .project-media.pos-top {
+            object-position: top center;
+        }
+
+        .project-media.pos-upper {
+            object-position: center 20%;
         }
 
         .project {
@@ -885,18 +915,24 @@
             transform: scale(1.15);
         }
 
+        .contact-email-link {
+            display: inline-block;
+            color: #d8d8e0;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email-link:hover {
+            color: #9d7cff;
+        }
+
         .contact-social-link.instagram:hover {
             border-color: rgba(225, 48, 108, 0.6);
             background: rgba(225, 48, 108, 0.15);
             box-shadow: 0 10px 25px rgba(225, 48, 108, 0.25);
             color: #ff659c;
-        }
-
-        .contact-social-link.youtube:hover {
-            border-color: rgba(255, 0, 0, 0.6);
-            background: rgba(255, 0, 0, 0.15);
-            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.25);
-            color: #ff5555;
         }
 
         .contact-social-link.twitter:hover {
@@ -1071,8 +1107,18 @@
                 display: block;
             }
 
-            .projects {
+            .projects,
+            .projects-modeling {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-modeling .project-wide,
+            .projects-modeling .project-standard {
+                grid-column: auto;
+            }
+
+            .projects-modeling .project:last-child {
+                grid-column: span 2;
             }
 
             .skills {
@@ -1107,11 +1153,13 @@
                 justify-content: center;
             }
 
-            .projects {
+            .projects,
+            .projects-modeling {
                 grid-template-columns: 1fr;
             }
 
-            .project:nth-child(2) {
+            .project:nth-child(2),
+            .projects-modeling .project:last-child {
                 grid-column: auto;
             }
 
@@ -1188,8 +1236,9 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="#work">Work</a></li>
             <li><a href="#animation">Animation</a></li>
+            <li><a href="#modeling">Modeling</a></li>
+            <li><a href="#rigging">Rigging</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -1227,7 +1276,7 @@
 
                 <div class="hero-buttons">
 
-                    <a href="#work" class="btn btn-primary">
+                    <a href="#animation" class="btn btn-primary">
                         View My Work
                     </a>
 
@@ -1247,144 +1296,6 @@
 
 
     <!-- =========================
-     3D WORK
-========================= -->
-
-    <section id="work">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <div class="small-title">
-                    Selected Work
-                </div>
-
-                <h2>3D Projects</h2>
-
-                <p>
-                    A selection of my modeling and 3D work.
-                </p>
-
-            </div>
-
-
-            <div class="projects">
-
-                <!-- Card 1: 3D Character (Image) -->
-                <div class="project reveal" onclick="openModal(
-             '3D Character',
-             'A stylized 3D character created using Blender. The project includes modeling, sculpting, materials, lighting and rendering.',
-             '3D Character Model',
-             'image',
-             'characterimg.png'
-             )">
-
-                    <div class="project-badge">
-                        3D Model
-                    </div>
-
-                    <div class="project-image">
-                        <img class="project-media" src="characterimg.png" alt="3D character model">
-                    </div>
-
-                    <div class="project-info">
-                        <h3>Character</h3>
-                        <p>Modeling • Texturing • Rendering</p>
-                    </div>
-
-                </div>
-
-                <!-- Card 2: Low Poly Animation (Video Loop Centerpiece) -->
-                <div class="project reveal" onclick="openModal(
-             'Low Poly Scene',
-             'A stylized low-poly environment designed for games and animation, rendered with smooth dynamic lighting and ambient motion.',
-             '3D Animation Loop',
-             'video',
-             'low%20poly.mp4'
-             )">
-
-                    <div class="project-badge video-badge">
-                        <span class="badge-dot"></span> Animation Loop
-                    </div>
-
-                    <div class="video-indicator">
-                        ▶
-                    </div>
-
-                    <div class="project-image">
-                        <video class="project-media" src="low%20poly.mp4" autoplay muted loop playsinline
-                            preload="auto"></video>
-                    </div>
-
-                    <div class="project-info">
-                        <h3>Low Poly World</h3>
-                        <p>Environment • Game Art • Animation</p>
-                    </div>
-
-                </div>
-
-                <!-- Card 3: The Future Animation (Featured Video) -->
-                <div class="project reveal" onclick="openModal(
-             'The Future Animation',
-             'A high-end cinematic 3D animation render exploring futuristic concepts, atmospheric neon lighting, dynamic camera sequences and 3D visual storytelling in Blender.',
-             '4K Sci-Fi Animation',
-             'video',
-             'The%20Future%20Animation%20render%20video.mp4'
-             )">
-
-                    <div class="project-badge video-badge">
-                        <span class="badge-dot"></span> 4K Animation
-                    </div>
-
-                    <div class="video-indicator">
-                        ▶
-                    </div>
-
-                    <div class="project-image">
-                        <video class="project-media" src="The%20Future%20Animation%20render%20video.mp4" autoplay muted
-                            loop playsinline preload="metadata"></video>
-                    </div>
-
-                    <div class="project-info">
-                        <h3>The Future</h3>
-                        <p>Sci-Fi • Dynamic Motion • Cinematic Render</p>
-                    </div>
-
-                </div>
-
-                <!-- Card 4: Product Visualization (Image) -->
-                <div class="project reveal" onclick="openModal(
-             'Product Visualization',
-             'A detailed product visualization focusing on clean topology, procedural materials and studio lighting in Blender.',
-             'Hard Surface & Shading',
-             'image',
-             'productimg.png'
-             )">
-
-                    <div class="project-badge">
-                        Hard Surface
-                    </div>
-
-                    <div class="project-image">
-                        <img class="project-media" src="productimg.png" alt="3D product model">
-                    </div>
-
-                    <div class="project-info">
-                        <h3>Product Visualization</h3>
-                        <p>Hard Surface • Shaders • Studio Lighting</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
      ANIMATION
 ========================= -->
 
@@ -1398,23 +1309,31 @@
                     Motion & Animation
                 </div>
 
-                <h2>3D Animation Showcase</h2>
+                <h2>Animation</h2>
 
                 <p>
-                    A showcase of cinematic motion, character animation, and dynamic lighting.
+                    Cinematic 3D animations, product commercials, and dynamic motion studies rendered in Blender.
                 </p>
 
             </div>
 
-            <!-- Switcher Tabs -->
+            <!-- Featured Animation Switcher -->
             <div class="reel-tabs-container reveal">
                 <button class="reel-tab-btn active" id="tabFuture" type="button" data-video="future">
                     <span class="tab-badge">Featured</span>
                     <span>✦ The Future Animation</span>
                 </button>
                 <button class="reel-tab-btn" id="tabReel" type="button" data-video="reel">
-                    <span class="tab-badge">Showreel</span>
+                    <span class="tab-badge">4K Reel</span>
                     <span>🎬 3D Animation Reel</span>
+                </button>
+                <button class="reel-tab-btn" id="tabWatch" type="button" data-video="watch">
+                    <span class="tab-badge">Product</span>
+                    <span>⌚ Chronvale Watch Ad</span>
+                </button>
+                <button class="reel-tab-btn" id="tabLowPoly" type="button" data-video="lowpoly">
+                    <span class="tab-badge">Loop</span>
+                    <span>◆ Low Poly World</span>
                 </button>
             </div>
 
@@ -1422,7 +1341,7 @@
 
                 <div class="reel-backdrop-wrap">
                     <video id="reelVideoBackdrop" class="reel-video-backdrop"
-                        src="The%20Future%20Animation%20render%20video.mp4" muted loop playsinline></video>
+                        src="animation/The%20Future%20Animation%20render%20video.mp4" muted loop playsinline></video>
                 </div>
 
                 <div class="project-badge video-badge" id="reelBadge">
@@ -1433,8 +1352,8 @@
                     ▶
                 </div>
 
-                <video id="reelVideo" class="reel-video" src="The%20Future%20Animation%20render%20video.mp4" autoplay
-                    muted loop playsinline preload="auto"></video>
+                <video id="reelVideo" class="reel-video" src="animation/The%20Future%20Animation%20render%20video.mp4"
+                    autoplay muted loop playsinline preload="auto"></video>
 
                 <div class="video-title">
 
@@ -1452,6 +1371,420 @@
                             title="Watch in Fullscreen / Lightbox">
                             <span>⛶</span>
                         </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Animation Grid -->
+            <div class="projects animation-grid">
+
+                <!-- Animation 1: The Future Animation -->
+                <div class="project reveal" onclick="openModal(
+             'The Future Animation',
+             'A high-end cinematic 3D animation render exploring futuristic concepts, atmospheric neon lighting, dynamic camera sequences and 3D visual storytelling in Blender.',
+             '4K Sci-Fi Animation',
+             'video',
+             'animation/The%20Future%20Animation%20render%20video.mp4'
+             )">
+
+                    <div class="project-badge video-badge">
+                        <span class="badge-dot"></span> 4K Animation
+                    </div>
+
+                    <div class="video-indicator">
+                        ▶
+                    </div>
+
+                    <div class="project-image">
+                        <video class="project-media" src="animation/The%20Future%20Animation%20render%20video.mp4"
+                            autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>The Future</h3>
+                        <p>Sci-Fi • Dynamic Motion • Cinematic Render</p>
+                    </div>
+
+                </div>
+
+                <!-- Animation 2: 3D Animation Reel -->
+                <div class="project reveal" onclick="openModal(
+             '3D Animation Reel',
+             'Full 4K animation reel showcasing cinematic motion, dynamic lighting, and environmental rendering in Blender.',
+             '4K Animation Reel',
+             'video',
+             'animation/finalrender.mp4'
+             )">
+
+                    <div class="project-badge video-badge">
+                        <span class="badge-dot"></span> 4K Showreel
+                    </div>
+
+                    <div class="video-indicator">
+                        ▶
+                    </div>
+
+                    <div class="project-image">
+                        <video class="project-media" src="animation/finalrender.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>3D Animation Reel</h3>
+                        <p>Cinematic Motion • Dynamic Lighting</p>
+                    </div>
+
+                </div>
+
+                <!-- Animation 3: Chronvale Watch Commercial -->
+                <div class="project reveal" onclick="openModal(
+             'Chronvale Watch Commercial',
+             'A luxury 4K product animation highlighting metallic reflections, studio lighting, precision gear detail, and smooth camera choreography.',
+             'Product Animation',
+             'video',
+             'animation/watch.mp4'
+             )">
+
+                    <div class="project-badge video-badge">
+                        <span class="badge-dot"></span> Product Ad
+                    </div>
+
+                    <div class="video-indicator">
+                        ▶
+                    </div>
+
+                    <div class="project-image">
+                        <video class="project-media" src="animation/watch.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Chronvale Watch</h3>
+                        <p>Product Animation • Studio Lighting</p>
+                    </div>
+
+                </div>
+
+                <!-- Animation 4: Low Poly World -->
+                <div class="project reveal" onclick="openModal(
+             'Low Poly World',
+             'A stylized low-poly environment designed for games and animation, rendered with smooth dynamic lighting and ambient motion.',
+             '3D Animation Loop',
+             'video',
+             'animation/low%20poly.mp4'
+             )">
+
+                    <div class="project-badge video-badge">
+                        <span class="badge-dot"></span> Animation Loop
+                    </div>
+
+                    <div class="video-indicator">
+                        ▶
+                    </div>
+
+                    <div class="project-image">
+                        <video class="project-media" src="animation/low%20poly.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Low Poly World</h3>
+                        <p>Environment • Game Art • Animation</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     MODELING
+========================= -->
+
+    <section id="modeling">
+
+        <div class="container">
+
+            <div class="section-title reveal">
+
+                <div class="small-title">
+                    Characters & Hard Surface
+                </div>
+
+                <h2>Modeling</h2>
+
+                <p>
+                    Detailed 3D character sculpts, lookdev breakdowns, and hard-surface product models created in
+                    Blender.
+                </p>
+
+            </div>
+
+            <div class="projects projects-modeling">
+
+                <!-- Modeling 1: Chronvale Watch Breakdown (Wide) -->
+                <div class="project project-wide reveal" onclick="openModal(
+             'Chronvale Watch Breakdown',
+             'Split-screen production breakdown comparing the final Cycles product render against the clean Blender wireframe and hard-surface topology.',
+             'Hard Surface & Lookdev',
+             'image',
+             'modeling/watch%20model.png'
+             )">
+
+                    <div class="project-badge">
+                        Hard Surface
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media" src="modeling/watch%20model.png"
+                            alt="Chronvale 3D watch render and wireframe breakdown">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Chronvale Watch Breakdown</h3>
+                        <p>Hard Surface • Wireframe • Cycles Lookdev</p>
+                    </div>
+
+                </div>
+
+                <!-- Modeling 2: Headphones Product Visualization (Wide) -->
+                <div class="project project-wide reveal" onclick="openModal(
+             'Headphones Product Model',
+             'A detailed product visualization of wireless headphones showcasing clean subdivision topology, procedural shader node graphs, and studio lighting in Blender.',
+             'Hard Surface & Shading',
+             'image',
+             'modeling/productimg.png'
+             )">
+
+                    <div class="project-badge">
+                        Product Design
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media" src="modeling/productimg.png"
+                            alt="3D headphones model and Blender shader node setup">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Headphones Product Model</h3>
+                        <p>Hard Surface • Shader Nodes • Studio Lighting</p>
+                    </div>
+
+                </div>
+
+                <!-- Modeling 3: Elder Character -->
+                <div class="project project-standard reveal" onclick="openModal(
+             'Elder Character',
+             'A full-body 3D character render crafted in Blender featuring detailed facial sculpting, hair grooming, patterned fabric garments, and realistic studio lighting.',
+             '3D Character Model',
+             'image',
+             'modeling/oldman.png'
+             )">
+
+                    <div class="project-badge">
+                        Character
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-top" src="modeling/oldman.png"
+                            alt="3D elder character model with patterned robe and staff">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Elder Character</h3>
+                        <p>Character Modeling • Garments • Rendering</p>
+                    </div>
+
+                </div>
+
+                <!-- Modeling 4: Male Anatomy Study -->
+                <div class="project project-standard reveal" onclick="openModal(
+             'Male Anatomy Study',
+             'Realistic human male anatomical sculpt focusing on muscular proportions, facial structure, subsurface skin shading, and believable surface detail.',
+             'Anatomy & Sculpting',
+             'image',
+             'modeling/youngmale.png'
+             )">
+
+                    <div class="project-badge">
+                        Sculpting
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-upper" src="modeling/youngmale.png"
+                            alt="Realistic 3D male anatomy sculpt">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Male Anatomy Study</h3>
+                        <p>Sculpting • Subsurface Skin • Realism</p>
+                    </div>
+
+                </div>
+
+                <!-- Modeling 5: Stylized Boy Character -->
+                <div class="project project-standard reveal" onclick="openModal(
+             'Stylized Boy Character',
+             'A stylized 3D character model built in T-pose for animation and rigging, complete with curly particle hair, stylized proportions, and clean edge flow.',
+             'Stylized Character',
+             'image',
+             'modeling/Screenshot%202026-12-10%20204139.png'
+             )">
+
+                    <div class="project-badge">
+                        Stylized
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-top" src="modeling/Screenshot%202026-12-10%20204139.png"
+                            alt="Stylized 3D boy character model in T-pose">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Stylized Boy Character</h3>
+                        <p>Stylized Modeling • Grooming • Topology</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     RIGGING
+========================= -->
+
+    <section id="rigging">
+
+        <div class="container">
+
+            <div class="section-title reveal">
+
+                <div class="small-title">
+                    Armatures & Controls
+                </div>
+
+                <h2>Rigging</h2>
+
+                <p>
+                    Custom body and facial character rigs engineered for expressive animation, clean weight painting,
+                    and game workflows.
+                </p>
+
+            </div>
+
+            <div class="projects">
+
+                <!-- Rigging 1: Character Rig Demo (Video) -->
+                <div class="project reveal" onclick="openModal(
+             'Character Rig Demo',
+             'Interactive rigging demonstration showcasing smooth joint deformation, IK/FK limb switching, facial controls, and responsive animator-friendly widgets.',
+             'Rigging Showcase',
+             'video',
+             'rigging/character%20rigg.mp4'
+             )">
+
+                    <div class="project-badge video-badge">
+                        <span class="badge-dot"></span> Rig Demo
+                    </div>
+
+                    <div class="video-indicator">
+                        ▶
+                    </div>
+
+                    <div class="project-image">
+                        <video class="project-media" src="rigging/character%20rigg.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Character Rig Demo</h3>
+                        <p>IK/FK Controls • Facial Rig • Deformation</p>
+                    </div>
+
+                </div>
+
+                <!-- Rigging 2: Realistic Male Rig -->
+                <div class="project reveal" onclick="openModal(
+             'Realistic Male Rig',
+             'Full-body Rigify and custom facial control board setup for a realistic male character, designed for expressive performance capture and keyframe animation.',
+             'Body & Facial Rig',
+             'image',
+             'rigging/male%20rigg.png'
+             )">
+
+                    <div class="project-badge">
+                        Facial & Body
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-top" src="rigging/male%20rigg.png"
+                            alt="Realistic male 3D character with full body and facial rig controls">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Realistic Male Rig</h3>
+                        <p>Full Body Rigify • Facial Control Board</p>
+                    </div>
+
+                </div>
+
+                <!-- Rigging 3: Stylized Game Rig -->
+                <div class="project reveal" onclick="openModal(
+             'Stylized Game Rig',
+             'Production-ready stylized character rig featuring custom color-coded IK/FK controllers, eye-aim targets, and facial expression controls.',
+             'Character Rigging',
+             'image',
+             'rigging/game%20rigg.png'
+             )">
+
+                    <div class="project-badge">
+                        Control Rig
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-top" src="rigging/game%20rigg.png"
+                            alt="Stylized character with body and facial control rig">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Stylized Game Rig</h3>
+                        <p>IK/FK Controllers • Eye & Facial Rig</p>
+                    </div>
+
+                </div>
+
+                <!-- Rigging 4: Game Character Armature -->
+                <div class="project reveal" onclick="openModal(
+             'Game Character Armature',
+             'Clean skeletal bone hierarchy and weight-painted armature built for a stylized game-ready adventurer character.',
+             'Game Armature',
+             'image',
+             'rigging/mario%20game%20rigg.png'
+             )">
+
+                    <div class="project-badge">
+                        Game Ready
+                    </div>
+
+                    <div class="project-image">
+                        <img class="project-media pos-top" src="rigging/mario%20game%20rigg.png"
+                            alt="Game character skeletal armature rig in Blender">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Game Character Armature</h3>
+                        <p>Bone Hierarchy • Weight Painting • Game Ready</p>
                     </div>
 
                 </div>
@@ -1652,16 +1985,6 @@
                     <span>Instagram</span>
                 </a>
 
-                <!-- YouTube -->
-                <a href="https://www.youtube.com/@karthuofficial" target="_blank" rel="noopener noreferrer"
-                    class="contact-social-link youtube" title="YouTube">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                    </svg>
-                    <span>YouTube</span>
-                </a>
-
                 <!-- Twitter / X -->
                 <a href="https://x.com/12_iyyappan_21" target="_blank" rel="noopener noreferrer"
                     class="contact-social-link twitter" title="Twitter / X">
@@ -1699,628 +2022,643 @@
             © 2026 IYYAPPAN
         </div>
 
+    </footer>
 
-        <!-- =========================
+
+    <!-- =========================
      PROJECT MODAL
 ========================= -->
 
-        <div class="modal" id="modal">
+    <div class="modal" id="modal">
 
-            <div class="modal-content">
+        <div class="modal-content">
 
-                <div class="close" onclick="closeModal()">
-                    ×
-                </div>
+            <div class="close" onclick="closeModal()">
+                ×
+            </div>
 
-                <div class="modal-media-wrap" id="modalMedia"></div>
+            <div class="modal-media-wrap" id="modalMedia"></div>
 
-                <div class="modal-body">
-                    <span class="modal-tag" id="modalTag">3D Project</span>
-                    <h2 id="modalTitle">
-                        Project
-                    </h2>
-                    <p id="modalText">
-                        Project description.
-                    </p>
-                </div>
-
+            <div class="modal-body">
+                <span class="modal-tag" id="modalTag">3D Project</span>
+                <h2 id="modalTitle">
+                    Project
+                </h2>
+                <p id="modalText">
+                    Project description.
+                </p>
             </div>
 
         </div>
 
-        <!-- Three.js & GLTFLoader (Local + CDN fallback) -->
-        <script src="three.min.js"></script>
-        <script>
-            if (typeof THREE === "undefined") {
-                document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
-            }
-        </script>
-        <script src="GLTFLoader.js"></script>
-        <script>
-            if (typeof THREE !== "undefined" && typeof THREE.GLTFLoader === "undefined") {
-                document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>');
-            }
-        </script>
-        <script src="earburds_data.js"></script>
+    </div>
 
-        <script>
+    <!-- Three.js & GLTFLoader (Local + CDN fallback) -->
+    <script src="three.min.js"></script>
+    <script>
+        if (typeof THREE === "undefined") {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+        }
+    </script>
+    <script src="GLTFLoader.js"></script>
+    <script>
+        if (typeof THREE !== "undefined" && typeof THREE.GLTFLoader === "undefined") {
+            document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>');
+        }
+    </script>
+    <script src="earburds_data.js"></script>
 
-            /* =========================
-               PROJECT MODAL
-            ========================= */
+    <script>
 
-            function openModal(title, text, tag, mediaType, mediaSrc) {
+        /* =========================
+           PROJECT MODAL
+        ========================= */
 
-                document.getElementById("modalTitle")
-                    .innerText = title;
+        function openModal(title, text, tag, mediaType, mediaSrc) {
 
-                document.getElementById("modalText")
-                    .innerText = text;
+            document.getElementById("modalTitle")
+                .innerText = title;
 
-                const tagEl = document.getElementById("modalTag");
-                if (tagEl) {
-                    tagEl.innerText = tag || "3D Project";
-                }
+            document.getElementById("modalText")
+                .innerText = text;
 
-                const mediaContainer = document.getElementById("modalMedia");
-                if (mediaContainer) {
-                    if (mediaType === 'video') {
-                        mediaContainer.innerHTML = `<video src="${mediaSrc}" controls autoplay loop playsinline class="modal-media-element"></video>`;
-                    } else if (mediaType === 'image') {
-                        mediaContainer.innerHTML = `<img src="${mediaSrc}" alt="${title}" class="modal-media-element">`;
-                    } else {
-                        mediaContainer.innerHTML = '';
-                    }
-                }
-
-                document.getElementById("modal")
-                    .classList.add("active");
+            const tagEl = document.getElementById("modalTag");
+            if (tagEl) {
+                tagEl.innerText = tag || "3D Project";
             }
 
-
-            function closeModal() {
-
-                const modal = document.getElementById("modal");
-                modal.classList.remove("active");
-
-                const mediaContainer = document.getElementById("modalMedia");
-                if (mediaContainer) {
-                    const vid = mediaContainer.querySelector("video");
-                    if (vid) {
-                        vid.pause();
-                    }
+            const mediaContainer = document.getElementById("modalMedia");
+            if (mediaContainer) {
+                if (mediaType === 'video') {
+                    mediaContainer.innerHTML = `<video src="${mediaSrc}" controls autoplay loop playsinline class="modal-media-element"></video>`;
+                } else if (mediaType === 'image') {
+                    mediaContainer.innerHTML = `<img src="${mediaSrc}" alt="${title}" class="modal-media-element">`;
+                } else {
                     mediaContainer.innerHTML = '';
                 }
             }
 
-
             document.getElementById("modal")
-                .addEventListener("click", function (e) {
+                .classList.add("active");
+        }
 
-                    if (e.target === this) {
-                        closeModal();
-                    }
 
-                });
+        function closeModal() {
 
-            window.addEventListener("keydown", function (e) {
-                if (e.key === "Escape") {
+            const modal = document.getElementById("modal");
+            modal.classList.remove("active");
+
+            const mediaContainer = document.getElementById("modalMedia");
+            if (mediaContainer) {
+                const vid = mediaContainer.querySelector("video");
+                if (vid) {
+                    vid.pause();
+                }
+                mediaContainer.innerHTML = '';
+            }
+        }
+
+
+        document.getElementById("modal")
+            .addEventListener("click", function (e) {
+
+                if (e.target === this) {
                     closeModal();
                 }
+
             });
 
+        window.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeModal();
+            }
+        });
 
-            /* =========================
-               3D ANIMATION REEL CONTROLS & SWITCHER
-            ========================= */
 
-            const reelVideo = document.getElementById("reelVideo");
-            const reelVideoBackdrop = document.getElementById("reelVideoBackdrop");
-            const animationReelCard = document.getElementById("animationReelCard");
-            const reelTitle = document.getElementById("reelTitle");
-            const reelSubtitle = document.getElementById("reelSubtitle");
-            const reelBadge = document.getElementById("reelBadge");
-            const soundToggleBtn = document.getElementById("soundToggleBtn");
-            const soundIcon = document.getElementById("soundIcon");
-            const reelPlayBtn = document.getElementById("reelPlayBtn");
-            const expandBtn = document.getElementById("expandBtn");
-            const tabFuture = document.getElementById("tabFuture");
-            const tabReel = document.getElementById("tabReel");
+        /* =========================
+           3D ANIMATION REEL CONTROLS & SWITCHER
+        ========================= */
 
-            const animationItems = {
-                future: {
-                    src: "The%20Future%20Animation%20render%20video.mp4",
-                    title: "The Future Animation",
-                    subtitle: "Sci-Fi Atmosphere • Cinematic 4K Render • Sound Available",
-                    badge: '<span class="badge-dot"></span> Featured 4K Animation',
-                    tag: "Cinematic Animation",
-                    description: "A high-end cinematic 3D animation render exploring futuristic concepts, atmospheric neon lighting, dynamic camera sequences and 3D visual storytelling in Blender.",
-                    isPortrait: true
-                },
-                reel: {
-                    src: "finalrender.mp4",
-                    title: "3D Animation Reel",
-                    subtitle: "Cinematic Motion • Dynamic Lighting • Sound Available",
-                    badge: '<span class="badge-dot"></span> Featured 4K Reel',
-                    tag: "4K Animation Reel",
-                    description: "Full 4K animation reel showcasing cinematic motion, dynamic lighting, and environmental rendering in Blender.",
-                    isPortrait: false
+        const reelVideo = document.getElementById("reelVideo");
+        const reelVideoBackdrop = document.getElementById("reelVideoBackdrop");
+        const animationReelCard = document.getElementById("animationReelCard");
+        const reelTitle = document.getElementById("reelTitle");
+        const reelSubtitle = document.getElementById("reelSubtitle");
+        const reelBadge = document.getElementById("reelBadge");
+        const soundToggleBtn = document.getElementById("soundToggleBtn");
+        const soundIcon = document.getElementById("soundIcon");
+        const reelPlayBtn = document.getElementById("reelPlayBtn");
+        const expandBtn = document.getElementById("expandBtn");
+        const reelTabs = document.querySelectorAll(".reel-tab-btn");
+
+        const animationItems = {
+            future: {
+                src: "animation/The%20Future%20Animation%20render%20video.mp4",
+                title: "The Future Animation",
+                subtitle: "Sci-Fi Atmosphere • Cinematic 4K Render • Sound Available",
+                badge: '<span class="badge-dot"></span> Featured 4K Animation',
+                tag: "Cinematic Animation",
+                description: "A high-end cinematic 3D animation render exploring futuristic concepts, atmospheric neon lighting, dynamic camera sequences and 3D visual storytelling in Blender.",
+                isPortrait: true
+            },
+            reel: {
+                src: "animation/finalrender.mp4",
+                title: "3D Animation Reel",
+                subtitle: "Cinematic Motion • Dynamic Lighting • Sound Available",
+                badge: '<span class="badge-dot"></span> Featured 4K Reel',
+                tag: "4K Animation Reel",
+                description: "Full 4K animation reel showcasing cinematic motion, dynamic lighting, and environmental rendering in Blender.",
+                isPortrait: false
+            },
+            watch: {
+                src: "animation/watch.mp4",
+                title: "Chronvale Watch Commercial",
+                subtitle: "Luxury Product Animation • Studio Lighting • 4K Render",
+                badge: '<span class="badge-dot"></span> Product Animation',
+                tag: "Product Commercial",
+                description: "A luxury 4K product animation highlighting metallic reflections, studio lighting, precision gear detail, and smooth camera choreography.",
+                isPortrait: false
+            },
+            lowpoly: {
+                src: "animation/low%20poly.mp4",
+                title: "Low Poly World",
+                subtitle: "Stylized Environment • Game Art • Seamless Loop",
+                badge: '<span class="badge-dot"></span> Animation Loop',
+                tag: "3D Animation Loop",
+                description: "A stylized low-poly environment designed for games and animation, rendered with smooth dynamic lighting and ambient motion.",
+                isPortrait: false
+            }
+        };
+
+        let currentAnimationKey = "future";
+
+        function switchAnimation(key) {
+            if (!animationItems[key] || !reelVideo) return;
+            currentAnimationKey = key;
+            const item = animationItems[key];
+
+            reelTabs.forEach(tab => {
+                tab.classList.toggle("active", tab.dataset.video === key);
+            });
+
+            if (animationReelCard) {
+                animationReelCard.classList.toggle("is-portrait", item.isPortrait);
+            }
+
+            if (reelTitle) reelTitle.innerText = item.title;
+            if (reelSubtitle) reelSubtitle.innerText = item.subtitle;
+            if (reelBadge) reelBadge.innerHTML = item.badge;
+
+            const wasPaused = reelVideo.paused;
+            reelVideo.src = item.src;
+            if (reelVideoBackdrop) {
+                if (item.isPortrait) {
+                    reelVideoBackdrop.src = item.src;
+                    reelVideoBackdrop.currentTime = 0;
+                    reelVideoBackdrop.play().catch(() => { });
+                } else {
+                    reelVideoBackdrop.pause();
                 }
-            };
+            }
 
-            let currentAnimationKey = "future";
+            if (!wasPaused) {
+                reelVideo.play().catch(() => { });
+            }
+        }
 
-            function switchAnimation(key) {
-                if (!animationItems[key] || !reelVideo) return;
-                currentAnimationKey = key;
-                const item = animationItems[key];
+        reelTabs.forEach(tab => {
+            tab.addEventListener("click", () => switchAnimation(tab.dataset.video));
+        });
 
-                if (tabFuture && tabReel) {
-                    tabFuture.classList.toggle("active", key === "future");
-                    tabReel.classList.toggle("active", key === "reel");
-                }
-
-                if (animationReelCard) {
-                    animationReelCard.classList.toggle("is-portrait", item.isPortrait);
-                }
-
-                if (reelTitle) reelTitle.innerText = item.title;
-                if (reelSubtitle) reelSubtitle.innerText = item.subtitle;
-                if (reelBadge) reelBadge.innerHTML = item.badge;
-
-                const wasPaused = reelVideo.paused;
-                reelVideo.src = item.src;
-                if (reelVideoBackdrop) {
-                    if (item.isPortrait) {
-                        reelVideoBackdrop.src = item.src;
-                        reelVideoBackdrop.currentTime = 0;
-                        reelVideoBackdrop.play().catch(() => { });
-                    } else {
-                        reelVideoBackdrop.pause();
-                    }
-                }
-
-                if (!wasPaused) {
+        if (reelVideo) {
+            function toggleReelPlay() {
+                if (reelVideo.paused) {
                     reelVideo.play().catch(() => { });
-                }
-            }
-
-            if (tabFuture) {
-                tabFuture.addEventListener("click", () => switchAnimation("future"));
-            }
-            if (tabReel) {
-                tabReel.addEventListener("click", () => switchAnimation("reel"));
-            }
-
-            if (reelVideo) {
-                function toggleReelPlay() {
-                    if (reelVideo.paused) {
-                        reelVideo.play().catch(() => { });
-                        if (reelVideoBackdrop && animationItems[currentAnimationKey].isPortrait) {
-                            reelVideoBackdrop.play().catch(() => { });
-                        }
-                    } else {
-                        reelVideo.pause();
-                        if (reelVideoBackdrop) {
-                            reelVideoBackdrop.pause();
-                        }
-                    }
-                }
-
-                if (reelPlayBtn) {
-                    reelPlayBtn.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        toggleReelPlay();
-                    });
-                }
-
-                reelVideo.addEventListener("click", (e) => {
-                    toggleReelPlay();
-                });
-
-                reelVideo.addEventListener("play", () => {
-                    if (reelPlayBtn) {
-                        reelPlayBtn.classList.remove("is-paused");
-                        reelPlayBtn.innerText = "❚❚";
-                        setTimeout(() => {
-                            if (!reelVideo.paused && reelPlayBtn) {
-                                reelPlayBtn.innerText = "▶";
-                            }
-                        }, 800);
-                    }
                     if (reelVideoBackdrop && animationItems[currentAnimationKey].isPortrait) {
-                        reelVideoBackdrop.currentTime = reelVideo.currentTime;
                         reelVideoBackdrop.play().catch(() => { });
                     }
-                });
-
-                reelVideo.addEventListener("pause", () => {
-                    if (reelPlayBtn) {
-                        reelPlayBtn.classList.add("is-paused");
-                        reelPlayBtn.innerText = "▶";
-                    }
+                } else {
+                    reelVideo.pause();
                     if (reelVideoBackdrop) {
                         reelVideoBackdrop.pause();
                     }
-                });
-
-                reelVideo.addEventListener("timeupdate", () => {
-                    if (reelVideoBackdrop && animationItems[currentAnimationKey].isPortrait) {
-                        if (Math.abs(reelVideoBackdrop.currentTime - reelVideo.currentTime) > 0.3) {
-                            reelVideoBackdrop.currentTime = reelVideo.currentTime;
-                        }
-                    }
-                });
-
-                if (soundToggleBtn && soundIcon) {
-                    soundToggleBtn.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        reelVideo.muted = !reelVideo.muted;
-                        soundIcon.innerText = reelVideo.muted ? "🔇" : "🔊";
-                        soundToggleBtn.classList.toggle("active", !reelVideo.muted);
-                    });
-                }
-
-                if (expandBtn) {
-                    expandBtn.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        if (reelVideo.requestFullscreen) {
-                            reelVideo.requestFullscreen();
-                        } else if (reelVideo.webkitRequestFullscreen) {
-                            reelVideo.webkitRequestFullscreen();
-                        } else {
-                            const cur = animationItems[currentAnimationKey];
-                            openModal(cur.title, cur.description, cur.tag, 'video', cur.src);
-                        }
-                    });
                 }
             }
 
-
-            /* =========================
-               SCROLL REVEAL
-            ========================= */
-
-            const reveals =
-                document.querySelectorAll(".reveal");
-
-
-            function revealOnScroll() {
-
-                reveals.forEach(element => {
-
-                    const windowHeight =
-                        window.innerHeight;
-
-                    const elementTop =
-                        element.getBoundingClientRect().top;
-
-                    if (elementTop <
-                        windowHeight - 80) {
-
-                        element.classList.add("visible");
-
-                    }
-
+            if (reelPlayBtn) {
+                reelPlayBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    toggleReelPlay();
                 });
-
             }
 
+            reelVideo.addEventListener("click", (e) => {
+                toggleReelPlay();
+            });
 
-            window.addEventListener(
-                "scroll",
-                revealOnScroll
-            );
+            reelVideo.addEventListener("play", () => {
+                if (reelPlayBtn) {
+                    reelPlayBtn.classList.remove("is-paused");
+                    reelPlayBtn.innerText = "❚❚";
+                    setTimeout(() => {
+                        if (!reelVideo.paused && reelPlayBtn) {
+                            reelPlayBtn.innerText = "▶";
+                        }
+                    }, 800);
+                }
+                if (reelVideoBackdrop && animationItems[currentAnimationKey].isPortrait) {
+                    reelVideoBackdrop.currentTime = reelVideo.currentTime;
+                    reelVideoBackdrop.play().catch(() => { });
+                }
+            });
 
-            revealOnScroll();
+            reelVideo.addEventListener("pause", () => {
+                if (reelPlayBtn) {
+                    reelPlayBtn.classList.add("is-paused");
+                    reelPlayBtn.innerText = "▶";
+                }
+                if (reelVideoBackdrop) {
+                    reelVideoBackdrop.pause();
+                }
+            });
+
+            reelVideo.addEventListener("timeupdate", () => {
+                if (reelVideoBackdrop && animationItems[currentAnimationKey].isPortrait) {
+                    if (Math.abs(reelVideoBackdrop.currentTime - reelVideo.currentTime) > 0.3) {
+                        reelVideoBackdrop.currentTime = reelVideo.currentTime;
+                    }
+                }
+            });
+
+            if (soundToggleBtn && soundIcon) {
+                soundToggleBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    reelVideo.muted = !reelVideo.muted;
+                    soundIcon.innerText = reelVideo.muted ? "🔇" : "🔊";
+                    soundToggleBtn.classList.toggle("active", !reelVideo.muted);
+                });
+            }
+
+            if (expandBtn) {
+                expandBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (reelVideo.requestFullscreen) {
+                        reelVideo.requestFullscreen();
+                    } else if (reelVideo.webkitRequestFullscreen) {
+                        reelVideo.webkitRequestFullscreen();
+                    } else {
+                        const cur = animationItems[currentAnimationKey];
+                        openModal(cur.title, cur.description, cur.tag, 'video', cur.src);
+                    }
+                });
+            }
+        }
 
 
-            /* =========================
-               MOBILE MENU
-            ========================= */
+        /* =========================
+           SCROLL REVEAL
+        ========================= */
 
-            const menu =
-                document.querySelector(".menu");
-
-            const navLinks =
-                document.querySelector(".nav-links");
+        const reveals =
+            document.querySelectorAll(".reveal");
 
 
-            menu.addEventListener("click", () => {
+        function revealOnScroll() {
 
-                if (navLinks.style.display === "flex") {
+            reveals.forEach(element => {
 
-                    navLinks.style.display = "none";
+                const windowHeight =
+                    window.innerHeight;
 
-                } else {
+                const elementTop =
+                    element.getBoundingClientRect().top;
 
-                    navLinks.style.display = "flex";
+                if (elementTop <
+                    windowHeight - 80) {
 
-                    navLinks.style.position = "absolute";
-
-                    navLinks.style.top = "70px";
-
-                    navLinks.style.right = "5%";
-
-                    navLinks.style.flexDirection = "column";
-
-                    navLinks.style.background = "#111";
-
-                    navLinks.style.padding = "25px";
-
-                    navLinks.style.borderRadius = "10px";
+                    element.classList.add("visible");
 
                 }
 
             });
 
+        }
 
-            /* =========================
-               3D INTERACTIVE ABOUT MODEL (EARBUDS)
-            ========================= */
-            (function initAbout3D() {
-                const container = document.getElementById("about3dContainer");
-                const canvas = document.getElementById("about3dCanvas");
-                if (!container || !canvas || typeof THREE === "undefined") return;
 
-                const scene = new THREE.Scene();
+        window.addEventListener(
+            "scroll",
+            revealOnScroll
+        );
 
-                const camera = new THREE.PerspectiveCamera(
-                    40,
-                    container.clientWidth / container.clientHeight,
-                    0.1,
-                    1000
-                );
-                camera.position.set(0, 0.4, 6.0);
+        revealOnScroll();
 
-                const renderer = new THREE.WebGLRenderer({
-                    canvas: canvas,
-                    alpha: true,
-                    antialias: true,
-                    powerPreference: "high-performance"
-                });
-                renderer.setSize(container.clientWidth, container.clientHeight);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                renderer.toneMapping = THREE.ACESFilmicToneMapping;
-                renderer.toneMappingExposure = 1.1;
 
-                // Master pivot group for mouse & drag rotation
-                const masterGroup = new THREE.Group();
-                scene.add(masterGroup);
+        /* =========================
+           MOBILE MENU
+        ========================= */
 
-                // Studio Lighting setup
-                const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-                scene.add(ambientLight);
+        const menu =
+            document.querySelector(".menu");
 
-                // Key directional light (soft studio top-front)
-                const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-                keyLight.position.set(4, 5, 5);
-                scene.add(keyLight);
+        const navLinks =
+            document.querySelector(".nav-links");
 
-                // Rim light for clean edge highlights
-                const rimLight = new THREE.DirectionalLight(0x00f0ff, 1.3);
-                rimLight.position.set(-5, 3, -4);
-                scene.add(rimLight);
 
-                // Warm fill light
-                const fillLight = new THREE.DirectionalLight(0xffeedd, 0.9);
-                fillLight.position.set(2, -3, 3);
-                scene.add(fillLight);
+        menu.addEventListener("click", () => {
 
-                // Dynamic mouse tracking point light (casts interactive specular highlights)
-                const mouseLight = new THREE.PointLight(0xb18cff, 2.5, 25);
-                mouseLight.position.set(0, 0, 4);
-                scene.add(mouseLight);
+            if (navLinks.style.display === "flex") {
 
-                // Ground glow ring underneath earbuds
-                const groundGeo = new THREE.RingGeometry(0.7, 2.4, 48);
-                const groundMat = new THREE.MeshBasicMaterial({
-                    color: 0x9d7cff,
-                    transparent: true,
-                    opacity: 0.12,
-                    side: THREE.DoubleSide
-                });
-                const groundRing = new THREE.Mesh(groundGeo, groundMat);
-                groundRing.rotation.x = Math.PI / 2;
-                groundRing.position.y = -1.6;
-                scene.add(groundRing);
+                navLinks.style.display = "none";
 
-                // Load and center the Earbuds 3D model
-                let earbudsModel = null;
+            } else {
 
-                function processModel(gltf) {
-                    earbudsModel = gltf.scene;
+                navLinks.style.display = "flex";
 
-                    // Center the geometry around origin
-                    const box = new THREE.Box3().setFromObject(earbudsModel);
-                    const center = box.getCenter(new THREE.Vector3());
-                    const size = box.getSize(new THREE.Vector3());
+                navLinks.style.position = "absolute";
 
-                    earbudsModel.position.x -= center.x;
-                    earbudsModel.position.y -= center.y;
-                    earbudsModel.position.z -= center.z;
+                navLinks.style.top = "70px";
 
-                    // Scale to fit viewport gracefully
-                    const maxDim = Math.max(size.x, size.y, size.z);
-                    const targetSize = 3.4;
-                    const scale = targetSize / maxDim;
-                    earbudsModel.scale.set(scale, scale, scale);
+                navLinks.style.right = "5%";
 
-                    // Initial aesthetic tilt
-                    earbudsModel.rotation.x = 0.25;
-                    earbudsModel.rotation.y = -0.35;
+                navLinks.style.flexDirection = "column";
 
-                    // Polish materials
-                    earbudsModel.traverse((child) => {
-                        if (child.isMesh) {
-                            child.castShadow = true;
-                            child.receiveShadow = true;
-                            if (child.material) {
-                                child.material.roughness = Math.min(child.material.roughness ?? 0.3, 0.35);
-                                child.material.metalness = child.material.metalness ?? 0.1;
-                                child.material.needsUpdate = true;
-                            }
+                navLinks.style.background = "#111";
+
+                navLinks.style.padding = "25px";
+
+                navLinks.style.borderRadius = "10px";
+
+            }
+
+        });
+
+
+        /* =========================
+           3D INTERACTIVE ABOUT MODEL (EARBUDS)
+        ========================= */
+        (function initAbout3D() {
+            const container = document.getElementById("about3dContainer");
+            const canvas = document.getElementById("about3dCanvas");
+            if (!container || !canvas || typeof THREE === "undefined") return;
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(
+                40,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(0, 0.4, 6.0);
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.1;
+
+            // Master pivot group for mouse & drag rotation
+            const masterGroup = new THREE.Group();
+            scene.add(masterGroup);
+
+            // Studio Lighting setup
+            const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+            scene.add(ambientLight);
+
+            // Key directional light (soft studio top-front)
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+            keyLight.position.set(4, 5, 5);
+            scene.add(keyLight);
+
+            // Rim light for clean edge highlights
+            const rimLight = new THREE.DirectionalLight(0x00f0ff, 1.3);
+            rimLight.position.set(-5, 3, -4);
+            scene.add(rimLight);
+
+            // Warm fill light
+            const fillLight = new THREE.DirectionalLight(0xffeedd, 0.9);
+            fillLight.position.set(2, -3, 3);
+            scene.add(fillLight);
+
+            // Dynamic mouse tracking point light (casts interactive specular highlights)
+            const mouseLight = new THREE.PointLight(0xb18cff, 2.5, 25);
+            mouseLight.position.set(0, 0, 4);
+            scene.add(mouseLight);
+
+            // Ground glow ring underneath earbuds
+            const groundGeo = new THREE.RingGeometry(0.7, 2.4, 48);
+            const groundMat = new THREE.MeshBasicMaterial({
+                color: 0x9d7cff,
+                transparent: true,
+                opacity: 0.12,
+                side: THREE.DoubleSide
+            });
+            const groundRing = new THREE.Mesh(groundGeo, groundMat);
+            groundRing.rotation.x = Math.PI / 2;
+            groundRing.position.y = -1.6;
+            scene.add(groundRing);
+
+            // Load and center the Earbuds 3D model
+            let earbudsModel = null;
+
+            function processModel(gltf) {
+                earbudsModel = gltf.scene;
+
+                // Center the geometry around origin
+                const box = new THREE.Box3().setFromObject(earbudsModel);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+
+                earbudsModel.position.x -= center.x;
+                earbudsModel.position.y -= center.y;
+                earbudsModel.position.z -= center.z;
+
+                // Scale to fit viewport gracefully
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const targetSize = 3.4;
+                const scale = targetSize / maxDim;
+                earbudsModel.scale.set(scale, scale, scale);
+
+                // Initial aesthetic tilt
+                earbudsModel.rotation.x = 0.25;
+                earbudsModel.rotation.y = -0.35;
+
+                // Polish materials
+                earbudsModel.traverse((child) => {
+                    if (child.isMesh) {
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                        if (child.material) {
+                            child.material.roughness = Math.min(child.material.roughness ?? 0.3, 0.35);
+                            child.material.metalness = child.material.metalness ?? 0.1;
+                            child.material.needsUpdate = true;
                         }
-                    });
-
-                    masterGroup.add(earbudsModel);
-                }
-
-                function base64ToArrayBuffer(base64) {
-                    const binaryString = window.atob(base64);
-                    const len = binaryString.length;
-                    const bytes = new Uint8Array(len);
-                    for (let i = 0; i < len; i++) {
-                        bytes[i] = binaryString.charCodeAt(i);
                     }
-                    return bytes.buffer;
+                });
+
+                masterGroup.add(earbudsModel);
+            }
+
+            function base64ToArrayBuffer(base64) {
+                const binaryString = window.atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
                 }
+                return bytes.buffer;
+            }
 
-                if (typeof THREE.GLTFLoader !== "undefined") {
-                    const loader = new THREE.GLTFLoader();
+            if (typeof THREE.GLTFLoader !== "undefined") {
+                const loader = new THREE.GLTFLoader();
 
-                    if (window.EARBURDS_BASE64) {
-                        try {
-                            const buffer = base64ToArrayBuffer(window.EARBURDS_BASE64);
-                            loader.parse(buffer, '', (gltf) => {
-                                processModel(gltf);
-                            }, (err) => {
-                                console.warn("Base64 GLTF parse failed, trying direct file load:", err);
-                                loader.load('earburds.glb', processModel);
-                            });
-                        } catch (e) {
+                if (window.EARBURDS_BASE64) {
+                    try {
+                        const buffer = base64ToArrayBuffer(window.EARBURDS_BASE64);
+                        loader.parse(buffer, '', (gltf) => {
+                            processModel(gltf);
+                        }, (err) => {
+                            console.warn("Base64 GLTF parse failed, trying direct file load:", err);
                             loader.load('earburds.glb', processModel);
-                        }
-                    } else {
+                        });
+                    } catch (e) {
                         loader.load('earburds.glb', processModel);
                     }
+                } else {
+                    loader.load('earburds.glb', processModel);
+                }
+            }
+
+            // Interaction State
+            let targetRotationX = 0;
+            let targetRotationY = 0;
+            let currentRotationX = 0;
+            let currentRotationY = 0;
+            let isDragging = false;
+            let previousMouseX = 0;
+            let previousMouseY = 0;
+            let autoRotateSpeed = 0.005;
+
+            // React to mouse move across the page
+            window.addEventListener("mousemove", (e) => {
+                const rect = container.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = (e.clientX - cx) / (window.innerWidth / 2);
+                const dy = (e.clientY - cy) / (window.innerHeight / 2);
+
+                if (!isDragging) {
+                    targetRotationY = dx * 0.85;
+                    targetRotationX = dy * 0.6;
                 }
 
-                // Interaction State
-                let targetRotationX = 0;
-                let targetRotationY = 0;
-                let currentRotationX = 0;
-                let currentRotationY = 0;
-                let isDragging = false;
-                let previousMouseX = 0;
-                let previousMouseY = 0;
-                let autoRotateSpeed = 0.005;
+                // Move mouse light in 3D space to follow cursor
+                mouseLight.position.x = dx * 4.5;
+                mouseLight.position.y = -dy * 3.5 + 0.5;
+            });
 
-                // React to mouse move across the page
-                window.addEventListener("mousemove", (e) => {
-                    const rect = container.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    const dx = (e.clientX - cx) / (window.innerWidth / 2);
-                    const dy = (e.clientY - cy) / (window.innerHeight / 2);
+            // Click and drag to orbit in 3D
+            container.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+            });
 
-                    if (!isDragging) {
-                        targetRotationY = dx * 0.85;
-                        targetRotationX = dy * 0.6;
-                    }
+            window.addEventListener("mouseup", () => {
+                isDragging = false;
+            });
 
-                    // Move mouse light in 3D space to follow cursor
-                    mouseLight.position.x = dx * 4.5;
-                    mouseLight.position.y = -dy * 3.5 + 0.5;
-                });
+            window.addEventListener("mousemove", (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - previousMouseX;
+                const deltaY = e.clientY - previousMouseY;
 
-                // Click and drag to orbit in 3D
-                container.addEventListener("mousedown", (e) => {
+                masterGroup.rotation.y += deltaX * 0.012;
+                masterGroup.rotation.x += deltaY * 0.012;
+
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+            });
+
+            // Mobile Touch interaction
+            let touchStartX = 0;
+            let touchStartY = 0;
+            container.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
                     isDragging = true;
-                    previousMouseX = e.clientX;
-                    previousMouseY = e.clientY;
-                });
-
-                window.addEventListener("mouseup", () => {
-                    isDragging = false;
-                });
-
-                window.addEventListener("mousemove", (e) => {
-                    if (!isDragging) return;
-                    const deltaX = e.clientX - previousMouseX;
-                    const deltaY = e.clientY - previousMouseY;
-
-                    masterGroup.rotation.y += deltaX * 0.012;
-                    masterGroup.rotation.x += deltaY * 0.012;
-
-                    previousMouseX = e.clientX;
-                    previousMouseY = e.clientY;
-                });
-
-                // Mobile Touch interaction
-                let touchStartX = 0;
-                let touchStartY = 0;
-                container.addEventListener("touchstart", (e) => {
-                    if (e.touches.length === 1) {
-                        isDragging = true;
-                        touchStartX = e.touches[0].clientX;
-                        touchStartY = e.touches[0].clientY;
-                    }
-                }, { passive: true });
-
-                window.addEventListener("touchend", () => {
-                    isDragging = false;
-                });
-
-                window.addEventListener("touchmove", (e) => {
-                    if (!isDragging || e.touches.length !== 1) return;
-                    const deltaX = e.touches[0].clientX - touchStartX;
-                    const deltaY = e.touches[0].clientY - touchStartY;
-
-                    masterGroup.rotation.y += deltaX * 0.012;
-                    masterGroup.rotation.x += deltaY * 0.012;
-
                     touchStartX = e.touches[0].clientX;
                     touchStartY = e.touches[0].clientY;
-                }, { passive: true });
-
-                // Hover reactions
-                container.addEventListener("mouseenter", () => {
-                    autoRotateSpeed = 0.01;
-                });
-
-                container.addEventListener("mouseleave", () => {
-                    autoRotateSpeed = 0.005;
-                });
-
-                // Window resize handler
-                function onResize() {
-                    if (!container) return;
-                    const width = container.clientWidth;
-                    const height = container.clientHeight;
-                    if (width === 0 || height === 0) return;
-                    camera.aspect = width / height;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(width, height);
                 }
-                window.addEventListener("resize", onResize);
+            }, { passive: true });
 
-                // Render loop
-                let clock = new THREE.Clock();
-                function animate() {
-                    requestAnimationFrame(animate);
+            window.addEventListener("touchend", () => {
+                isDragging = false;
+            });
 
-                    const elapsedTime = clock.getElapsedTime();
+            window.addEventListener("touchmove", (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const deltaX = e.touches[0].clientX - touchStartX;
+                const deltaY = e.touches[0].clientY - touchStartY;
 
-                    // Gentle constant idle rotation
-                    if (!isDragging) {
-                        currentRotationX += (targetRotationX - currentRotationX) * 0.05;
-                        currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+                masterGroup.rotation.y += deltaX * 0.012;
+                masterGroup.rotation.x += deltaY * 0.012;
 
-                        masterGroup.rotation.x = currentRotationX;
-                        masterGroup.rotation.y = currentRotationY + elapsedTime * autoRotateSpeed;
-                    }
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
 
-                    // Breathing float motion
-                    masterGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.07;
+            // Hover reactions
+            container.addEventListener("mouseenter", () => {
+                autoRotateSpeed = 0.01;
+            });
 
-                    renderer.render(scene, camera);
+            container.addEventListener("mouseleave", () => {
+                autoRotateSpeed = 0.005;
+            });
+
+            // Window resize handler
+            function onResize() {
+                if (!container) return;
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                if (width === 0 || height === 0) return;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            }
+            window.addEventListener("resize", onResize);
+
+            // Render loop
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const elapsedTime = clock.getElapsedTime();
+
+                // Gentle constant idle rotation
+                if (!isDragging) {
+                    currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+                    currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+
+                    masterGroup.rotation.x = currentRotationX;
+                    masterGroup.rotation.y = currentRotationY + elapsedTime * autoRotateSpeed;
                 }
 
-                animate();
-            })();
+                // Breathing float motion
+                masterGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.07;
 
-        </script>
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        })();
+
+    </script>
 
 </body>
 
